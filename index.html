@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مفاجأة السنة الجديدة ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1d0f1a;
+      --bg-warm: #36182c;
+      --card-bg: rgba(49, 20, 39, 0.80);
+      --card-border: rgba(255, 175, 208, 0.34);
+      --accent: #ff4d94;
+      --accent-soft: #ff9ec7;
+      --rose-glow: rgba(255, 92, 158, 0.28);
+      --gold: #ffd6e7;
+      --text-main: #fff5f9;
+      --text-muted: #f2c9dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 16%, rgba(255, 77, 148, 0.30), transparent 44%),
+        radial-gradient(circle at 84% 78%, rgba(255, 158, 199, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 45%, #3a172e 0%, #1b0d17 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #bears-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bear-wrapper {
+      position: absolute;
+      width: 76px;
+      height: 84px;
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, left, top, opacity;
+      transition: opacity 0.35s ease;
+      filter: drop-shadow(0 8px 18px rgba(255, 77, 148, 0.26));
+    }
+
+    @media (max-width: 600px) {
+      .bear-wrapper {
+        width: 60px;
+        height: 66px;
+      }
+    }
+
+    .bear-svg {
+      width: 100%;
+      height: 100%;
+      transform-origin: center bottom;
+      animation: bearSway var(--sway-dur, 2.5s) ease-in-out infinite alternate;
+    }
+
+    @keyframes bearSway {
+      0% { transform: rotate(-8deg) translateY(0px); }
+      50% { transform: rotate(0deg) translateY(-6px); }
+      100% { transform: rotate(8deg) translateY(0px); }
+    }
+
+    .bear-wrapper.pop-jump .bear-svg {
+      animation: bearPopJump 0.5s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+    }
+
+    @keyframes bearPopJump {
+      0% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+      45% { transform: scale(1.32) translateY(-20px) rotate(14deg); opacity: 1; }
+      100% { transform: scale(0.1) translateY(-30px) rotate(-18deg); opacity: 0; }
+    }
+
+    .bear-toast {
+      position: fixed;
+      z-index: 30;
+      background: linear-gradient(135deg, #fff0f6, #ffd6e7);
+      color: #4a122e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(255, 77, 148, 0.42);
+      pointer-events: none;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      animation: toastFloat 1.5s ease forwards;
+    }
+
+    @keyframes toastFloat {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.8); }
+      20% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+      80% { opacity: 1; transform: translate(-50%, -85%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -115%) scale(0.9); }
+    }
+
+    #hearts-balloons-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 18;
+    }
+
+    .heart-balloon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform, opacity;
+    }
+
+    .heart-shape {
+      position: relative;
+      min-width: 74px;
+      height: 68px;
+      padding: 0 12px;
+      border-radius: 34px 34px 10px 10px;
+      background: var(--heart-bg, linear-gradient(135deg, #ff3b8d, #ff85b8));
+      box-shadow: 0 10px 24px rgba(255, 59, 141, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .heart-shape::before,
+    .heart-shape::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: inherit;
+      z-index: -1;
+    }
+
+    .heart-shape::before { left: 8px; }
+    .heart-shape::after { right: 8px; }
+
+    .balloon-string {
+      width: 2px;
+      height: 34px;
+      background: linear-gradient(to bottom, rgba(255, 220, 236, 0.85), rgba(255, 220, 236, 0));
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      padding: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow:
+        0 22px 60px rgba(0, 0, 0, 0.48),
+        0 0 36px var(--rose-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      text-align: center;
+      position: relative;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .progress-bar {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 198, 224, 0.24);
+      transition: all 0.3s ease;
+    }
+
+    .progress-dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, #ff4d94, #ffc2dc);
+    }
+
+    .progress-dot.done {
+      background: var(--accent-soft);
+    }
+
+    .q-counter {
+      font-size: 0.85rem;
+      color: var(--accent-soft);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: clamp(1.22rem, 4vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.55;
+      margin: 8px 0 20px;
+      min-height: 3.1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback-msg {
+      min-height: 30px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffd6e7;
+      margin-bottom: 14px;
+      transition: opacity 0.25s ease;
+    }
+
+    .buttons-area {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-height: 62px;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, opacity 0.25s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff3b8d 0%, #ff85b8 100%);
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(255, 59, 141, 0.45);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(255, 59, 141, 0.6);
+    }
+
+    .btn-no {
+      background: rgba(255, 198, 224, 0.14);
+      color: #ffe3ef;
+      border: 1px solid rgba(255, 175, 208, 0.35);
+      z-index: 15;
+    }
+
+    .btn-no.floating {
+      position: fixed;
+      margin: 0;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.2s ease,
+                  opacity 0.25s ease;
+    }
+
+    .btn-no.converted {
+      background: linear-gradient(135deg, #ff9ec7 0%, #ff4d94 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(255, 77, 148, 0.45);
+    }
+
+    .btn-no.shake-hint {
+      animation: noWiggle 0.35s ease;
+    }
+
+    @keyframes noWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-9deg); }
+      75% { transform: rotate(9deg); }
+    }
+
+    .final-card {
+      display: none;
+      animation: fadeScaleIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .final-card.show {
+      display: block;
+    }
+
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: scale(0.92) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .final-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 133, 184, 0.2);
+      color: #ffd6e7;
+      border: 1px solid rgba(255, 175, 208, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .final-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 4px 0 6px;
+      background: linear-gradient(90deg, #fff5f9, #ff9ec7, #ffd6e7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .final-sub {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 175, 208, 0.42);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      background: rgba(255, 255, 255, 0.05);
+      position: relative;
+      margin-bottom: 18px;
+      z-index: 2;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* مربع الأغنية يحتضن الدببة الراقصة العشوائية مباشرة دون صندوق إضافي */
+    .player {
+      position: relative;
+      background: rgba(28, 11, 24, 0.72);
+      border: 1px solid rgba(255, 175, 208, 0.22);
+      border-radius: 20px;
+      padding: 18px 16px 26px;
+      text-align: right;
+      margin-bottom: 16px;
+      min-height: 225px;
+      overflow: hidden;
+    }
+
+    .player-controls {
+      position: relative;
+      z-index: 3;
+    }
+
+    .dancer-bear {
+      position: absolute;
+      width: 72px;
+      height: 82px;
+      transform-origin: center bottom;
+      cursor: pointer;
+      filter: drop-shadow(0 8px 16px rgba(255, 59, 141, 0.35));
+      will-change: transform;
+      z-index: 2;
+    }
+
+    @media (max-width: 480px) {
+      .dancer-bear {
+        width: 62px;
+        height: 70px;
+      }
+    }
+
+    .dancer-bear .arm-left,
+    .dancer-bear .arm-right,
+    .dancer-bear .hips-group {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .track-info {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .track-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 0.8rem;
+      color: var(--accent-soft);
+    }
+
+    .icon-btn {
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+
+    .replay-btn {
+      background: rgba(255, 198, 224, 0.16);
+      color: #ffd6e7;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      gap: 4px;
+    }
+
+    .seek-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .time-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      min-width: 36px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seek-bar {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 198, 224, 0.24);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ff69a8;
+      box-shadow: 0 0 10px rgba(255, 105, 168, 0.8);
+      cursor: pointer;
+    }
+
+    .autoplay-hint {
+      font-size: 0.8rem;
+      color: #ffd6e7;
+      margin-top: 8px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .btn-restart {
+      background: transparent;
+      color: var(--accent-soft);
+      border: 1px solid rgba(255, 158, 199, 0.4);
+      padding: 10px 22px;
+      font-size: 0.92rem;
+    }
+
+    .btn-restart:hover {
+      background: rgba(255, 158, 199, 0.14);
+      color: #fff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bears-layer" aria-hidden="true"></div>
+  <div id="hearts-balloons-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="app-container">
+    <section class="card" id="quiz-card">
+      <div class="progress-bar" id="progress-bar"></div>
+      <div class="q-counter" id="q-counter">سؤال 1 من 7</div>
+      <h1 class="q-text" id="q-text"></h1>
+      <div class="feedback-msg" id="feedback-msg"></div>
+      <div class="buttons-area" id="buttons-area">
+        <button type="button" class="btn btn-yes" id="btn-yes">إي</button>
+        <button type="button" class="btn btn-no" id="btn-no">لأ</button>
+      </div>
+    </section>
+
+    <section class="card final-card" id="final-card">
+      <div class="final-badge">🌸 سنة جديدة أحلى سوا 🌸</div>
+      <h2 class="final-title">كل سنة وأنتِ حبيبي</h2>
+      <p class="final-sub">كل سنة وأنا لازق فيكِ بقلبي حتى لو بيننا مسافة.</p>
+
+      <div class="photo-frame" id="photo-frame">
+        <img id="together-img" src="Gemini_Generated_Image (2).jpeg" alt="صورتنا معاً" />
+      </div>
+
+      <div class="player" id="song-player">
+        <div class="player-controls" id="player-controls">
+          <div class="player-header">
+            <div class="track-info">
+              <span class="track-title">كل سنة — محمود العسيلي</span>
+              <span class="track-artist" id="track-start-label"> كل سنة وأنا لازق فيك • 0:34 </span>
+            </div>
+            <button type="button" class="icon-btn replay-btn" id="replay-start-btn" title="إعادة من الثانية 0:34">
+              ↺ إعادة المقطع
+            </button>
+          </div>
+
+          <div class="seek-wrap">
+            <span class="time-label" id="current-time">0:34</span>
+            <input type="range" class="seek-bar" id="seek-bar" min="0" max="240" value="34" step="0.1" />
+            <span class="time-label" id="duration-time">--:--</span>
+          </div>
+          <div class="autoplay-hint" id="autoplay-hint"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-restart" id="btn-restart">↺ نعيد الأسئلة</button>
+      <audio id="song-audio" preload="metadata" playsinline></audio>
+    </section>
+  </main>
+
+  <script>
+    const TOGETHER_PHOTO = 'Gemini_Generated_Image (2).jpeg';
+    const SONG_AUDIO_SRC = 'd9f66a5c-10fa-41b8-bc4e-f1346d83fac3.mp3';
+    const START_TIME_SEC = 34;
+
+    const bearMessages = [
+      'حبكككك',
+      'سنة جديدة مدحوش',
+      'حضل لازق فيكي',
+      'دبدوبك الوردي',
+      'مامييي',
+      'بحبك'
+    ];
+
+    const bearsLayer = document.getElementById('bears-layer');
+    const bearVariants = [
+      { type: 'bow', fur: '#ff9ec7', inner: '#ffe0ee', ear: '#ff78b2', bow: '#ff2e82' },
+      { type: 'bunnyBear', fur: '#ffc2dc', inner: '#fff0f6', ear: '#ff8ec0', bow: '#ff4d94' },
+      { type: 'pandaPink', fur: '#fff5f9', inner: '#ffd6e7', ear: '#ff5c9e', bow: '#ff2e82' },
+      { type: 'crown', fur: '#e5989b', inner: '#ffccd5', ear: '#c97b84', bow: '#ff4d94' }
+    ];
+
+    function createBearSVG(variant, extraClass = '') {
+      const ears = variant.type === 'bunnyBear'
+        ? `
+          <ellipse cx="32" cy="18" rx="9" ry="20" transform="rotate(-10 32 18)" fill="${variant.fur}" />
+          <ellipse cx="32" cy="19" rx="4.5" ry="13" transform="rotate(-10 32 19)" fill="${variant.ear}" />
+          <ellipse cx="68" cy="18" rx="9" ry="20" transform="rotate(10 68 18)" fill="${variant.fur}" />
+          <ellipse cx="68" cy="19" rx="4.5" ry="13" transform="rotate(10 68 19)" fill="${variant.ear}" />
+        `
+        : `
+          <circle cx="28" cy="24" r="14" fill="${variant.ear}" />
+          <circle cx="28" cy="24" r="7" fill="${variant.inner}" />
+          <circle cx="72" cy="24" r="14" fill="${variant.ear}" />
+          <circle cx="72" cy="24" r="7" fill="${variant.inner}" />
+        `;
+
+      const accessory = variant.type === 'crown'
+        ? `<path d="M36 16 L42 6 L50 13 L58 6 L64 16 Z" fill="#ffd166" stroke="#ff85b8" stroke-width="1.5"/>`
+        : `
+          <circle cx="43" cy="15" r="6" fill="${variant.bow}" />
+          <circle cx="57" cy="15" r="6" fill="${variant.bow}" />
+          <circle cx="50" cy="15" r="4" fill="#ffe5f0" />
+        `;
+
+      const pandaPatches = variant.type === 'pandaPink'
+        ? `
+          <ellipse cx="39" cy="39" rx="7" ry="6" fill="#ff5c9e" opacity="0.55" />
+          <ellipse cx="61" cy="39" rx="7" ry="6" fill="#ff5c9e" opacity="0.55" />
+        `
+        : '';
+
+      return `
+        <svg class="bear-svg ${extraClass}" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg">
+          <g class="arm-left">
+            <ellipse cx="22" cy="70" rx="11" ry="15" transform="rotate(28 22 70)" fill="${variant.fur}" />
+          </g>
+          <g class="arm-right">
+            <ellipse cx="78" cy="70" rx="11" ry="15" transform="rotate(-28 78 70)" fill="${variant.fur}" />
+          </g>
+          <g class="hips-group">
+            <ellipse cx="36" cy="98" rx="12" ry="9" fill="${variant.fur}" />
+            <ellipse cx="64" cy="98" rx="12" ry="9" fill="${variant.fur}" />
+            <ellipse cx="50" cy="76" rx="28" ry="26" fill="${variant.fur}" />
+            <ellipse cx="50" cy="78" rx="16" ry="15" fill="${variant.inner}" />
+            <path d="M50 84 C44 79 41 74 45 71 C48 69 50 72 50 72 C50 72 52 69 55 71 C59 74 56 79 50 84 Z" fill="#ff3b8d"/>
+          </g>
+          <g class="head-group">
+            ${ears}
+            <circle cx="50" cy="42" r="26" fill="${variant.fur}" />
+            ${pandaPatches}
+            ${accessory}
+            <ellipse cx="50" cy="48" rx="11" ry="8" fill="${variant.inner}" />
+            <circle cx="40" cy="39" r="3.4" fill="#2b1220" />
+            <circle cx="39" cy="38" r="1.2" fill="#fff" />
+            <circle cx="60" cy="39" r="3.4" fill="#2b1220" />
+            <circle cx="59" cy="38" r="1.2" fill="#fff" />
+            <ellipse cx="31" cy="47" rx="5" ry="3" fill="#ff5c9e" opacity="0.65" />
+            <ellipse cx="69" cy="47" rx="5" ry="3" fill="#ff5c9e" opacity="0.65" />
+            <ellipse cx="50" cy="45" rx="3.5" ry="2.4" fill="#4a162e" />
+            <path d="M46 49 Q50 53 54 49" stroke="#4a162e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function pickEdgePosition() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const size = vw <= 600 ? 66 : 84;
+      const zone = Math.floor(Math.random() * 4);
+      let x = 20, y = 20;
+      if (zone === 0) {
+        x = Math.random() * (vw - size - 20) + 10;
+        y = Math.random() * Math.max(40, vh * 0.16) + 8;
+      } else if (zone === 1) {
+        x = Math.random() * (vw - size - 20) + 10;
+        y = vh - size - (Math.random() * Math.max(40, vh * 0.16) + 8);
+      } else if (zone === 2) {
+        x = Math.random() * Math.max(16, vw * 0.14) + 8;
+        y = Math.random() * (vh - size - 30) + 15;
+      } else {
+        x = vw - size - (Math.random() * Math.max(16, vw * 0.14) + 8);
+        y = Math.random() * (vh - size - 30) + 15;
+      }
+      return { x, y };
+    }
+
+    function showBearToast(x, y, text) {
+      const toast = document.createElement('div');
+      toast.className = 'bear-toast';
+      toast.textContent = text;
+      toast.style.left = `${Math.max(75, Math.min(window.innerWidth - 75, x + 32))}px`;
+      toast.style.top = `${Math.max(40, y)}px`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 1500);
+    }
+
+    function spawnBears() {
+      bearsLayer.innerHTML = '';
+      const count = window.innerWidth <= 600 ? 8 : 11;
+      for (let i = 0; i < count; i++) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'bear-wrapper';
+        const variant = bearVariants[i % bearVariants.length];
+        wrapper.innerHTML = createBearSVG(variant);
+        wrapper.style.setProperty('--sway-dur', `${(1.9 + Math.random() * 1.4).toFixed(2)}s`);
+
+        const place = () => {
+          const pos = pickEdgePosition();
+          wrapper.style.left = `${pos.x}px`;
+          wrapper.style.top = `${pos.y}px`;
+        };
+        place();
+
+        let cooling = false;
+        const triggerBear = () => {
+          if (cooling) return;
+          cooling = true;
+          const rect = wrapper.getBoundingClientRect();
+          const msg = bearMessages[Math.floor(Math.random() * bearMessages.length)];
+          showBearToast(rect.left, rect.top, msg);
+          wrapper.classList.add('pop-jump');
+          setTimeout(() => {
+            wrapper.classList.remove('pop-jump');
+            place();
+            cooling = false;
+          }, 520);
+        };
+
+        wrapper.addEventListener('pointerenter', triggerBear);
+        wrapper.addEventListener('click', triggerBear);
+        bearsLayer.appendChild(wrapper);
+      }
+    }
+
+    spawnBears();
+    window.addEventListener('resize', () => {
+      const card = document.getElementById('quiz-card');
+      if (!card.classList.contains('hidden')) clampNoButton();
+      if (finalCard.classList.contains('show')) layoutDancersInPlayer();
+    });
+
+    const questions = [
+      { text: 'بدنا نكمل السنة الجاية سوا رغم هالبعد؟', yesText: 'أكيد طبعاً', noText: 'لأ', mode: 'dodge' },
+      { text: 'مين أكتر واحد فينا عم يسرق قلب التاني؟', yesText: 'أنا ', noText: 'انت', mode: 'rejectDodge' },
+      { text: 'بتبصمي عتجديد عقد «المكالمات اللي بتطوّل لساعات» لسنة زيادة؟', yesText: 'بصمت', noText: 'لأ', mode: 'shrink' },
+      { text: 'لو كنا قاعدين سوا هالليلة، بتعترفي إني رح غلبك بكل التحديات؟', yesText: 'مستحيل بس يلا', noText: 'لأ', mode: 'jumpOpposite' },
+      { text: 'بتوعديني تتحملي نكاتي البايخة ومسجاتي اللي بلا طعمة بالسنة الجديدة؟', yesText: 'بتحمل', noText: 'لأ', mode: 'convertToYes' },
+      { text: 'لو خيروكِ بين أكون عندك هلأ أو كيس شيبس ما بيخلص... بتختاريني صح؟', yesText: 'إي طبعاً', noText: 'لأ', mode: 'hideReturn' },
+      { text: 'خلصنا الأسئلة... جاهزة تشوفي «مفاجأة السنة الجديدة»؟', yesText: 'يلا', noText: 'لأ', mode: 'noOtherOption' }
+    ];
+
+    let currentIdx = 0;
+    let noScale = 1;
+    let noConverted = false;
+    let noDodgeCount = 0;
+    let hideTimeout = null;
+
+    const quizCard = document.getElementById('quiz-card');
+    const finalCard = document.getElementById('final-card');
+    const progressBar = document.getElementById('progress-bar');
+    const qCounter = document.getElementById('q-counter');
+    const qText = document.getElementById('q-text');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    const buttonsArea = document.getElementById('buttons-area');
+    const btnYes = document.getElementById('btn-yes');
+    const btnNo = document.getElementById('btn-no');
+
+    const noTaunts = ['وين راحت؟ هربت! 🏃‍♀️💨', 'ما في لأ بهالقاموس 😉', 'جربي التانية اذ بدك😂'];
+    const shrinkLabels = ['لأ (', 'لأ... يا دوب', 'نقطة لأ', 'راحت بالتصغير'];
+    const jumpLabels = ['لهون نطّت! 🦘', 'رجعت للجهة التانية!', 'رد رجعت⚡'];
+
+    function renderProgress() {
+      progressBar.innerHTML = '';
+      questions.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.className = 'progress-dot' + (i === currentIdx ? ' active' : i < currentIdx ? ' done' : '');
+        progressBar.appendChild(dot);
+      });
+    }
+
+    function resetNoButton() {
+      clearTimeout(hideTimeout);
+      noScale = 1;
+      noConverted = false;
+      noDodgeCount = 0;
+      btnNo.className = 'btn btn-no';
+      btnNo.style.left = '';
+      btnNo.style.top = '';
+      btnNo.style.transform = '';
+      btnNo.style.opacity = '1';
+      btnNo.style.pointerEvents = 'auto';
+      if (!buttonsArea.contains(btnNo)) buttonsArea.appendChild(btnNo);
+    }
+
+    function clampNoButton() {
+      if (!btnNo.classList.contains('floating')) return;
+      const rect = btnNo.getBoundingClientRect();
+      const pad = 16;
+      const maxX = Math.max(pad, window.innerWidth - rect.width - pad);
+      const maxY = Math.max(pad, window.innerHeight - rect.height - pad);
+      const currentLeft = parseFloat(btnNo.style.left) || rect.left;
+      const currentTop = parseFloat(btnNo.style.top) || rect.top;
+      btnNo.style.left = `${Math.min(maxX, Math.max(pad, currentLeft))}px`;
+      btnNo.style.top = `${Math.min(maxY, Math.max(pad, currentTop))}px`;
+    }
+
+    function moveNoRandomly() {
+      if (!btnNo.classList.contains('floating')) {
+        const rect = btnNo.getBoundingClientRect();
+        document.body.appendChild(btnNo);
+        btnNo.classList.add('floating');
+        btnNo.style.left = `${rect.left}px`;
+        btnNo.style.top = `${rect.top}px`;
+      }
+      const pad = 18;
+      const bw = Math.max(80, btnNo.offsetWidth);
+      const bh = Math.max(46, btnNo.offsetHeight);
+      const maxX = Math.max(pad, window.innerWidth - bw - pad);
+      const maxY = Math.max(pad, window.innerHeight - bh - pad);
+
+      let newX = Math.random() * (maxX - pad) + pad;
+      let newY = Math.random() * (maxY - pad) + pad;
+
+      const yesRect = btnYes.getBoundingClientRect();
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const overlapsYes =
+          newX < yesRect.right + 16 &&
+          newX + bw > yesRect.left - 16 &&
+          newY < yesRect.bottom + 16 &&
+          newY + bh > yesRect.top - 16;
+        if (!overlapsYes) break;
+        newX = Math.random() * (maxX - pad) + pad;
+        newY = Math.random() * (maxY - pad) + pad;
+      }
+
+      btnNo.style.left = `${newX}px`;
+      btnNo.style.top = `${newY}px`;
+    }
+
+    function jumpToOppositeSide() {
+      const rect = btnNo.getBoundingClientRect();
+      if (!btnNo.classList.contains('floating')) {
+        document.body.appendChild(btnNo);
+        btnNo.classList.add('floating');
+      }
+      const pad = 18;
+      const bw = Math.max(80, btnNo.offsetWidth);
+      const bh = Math.max(46, btnNo.offsetHeight);
+      const isLeft = rect.left + rect.width / 2 < window.innerWidth / 2;
+      const targetX = isLeft ? window.innerWidth - bw - pad : pad;
+      const targetY = Math.min(
+        window.innerHeight - bh - pad,
+        Math.max(pad, rect.top + (Math.random() * 140 - 70))
+      );
+      btnNo.style.left = `${targetX}px`;
+      btnNo.style.top = `${targetY}px`;
+    }
+
+    function loadQuestion(idx) {
+      currentIdx = idx;
+      const q = questions[idx];
+      resetNoButton();
+      renderProgress();
+      qCounter.textContent = `سؤال ${idx + 1} من ${questions.length}`;
+      qText.textContent = q.text;
+      btnYes.textContent = q.yesText;
+      btnNo.textContent = q.noText;
+      feedbackMsg.textContent = '';
+    }
+
+    function nextStep() {
+      if (currentIdx < questions.length - 1) {
+        loadQuestion(currentIdx + 1);
+      } else {
+        showFinalSurprise();
+      }
+    }
+
+    function handleNoInteraction(e) {
+      const q = questions[currentIdx];
+      if (!q) return;
+
+      if (q.mode === 'convertToYes' && noConverted) {
+        nextStep();
+        return;
+      }
+
+      if (e && e.type === 'pointerdown') e.preventDefault();
+
+      btnNo.classList.remove('shake-hint');
+      void btnNo.offsetWidth;
+      btnNo.classList.add('shake-hint');
+
+      switch (q.mode) {
+        case 'dodge':
+          feedbackMsg.textContent = noTaunts[noDodgeCount % noTaunts.length];
+          noDodgeCount++;
+          moveNoRandomly();
+          break;
+        case 'rejectDodge':
+          feedbackMsg.textContent = 'مرفوضة لأنها مو مزبوطة 🚫';
+          moveNoRandomly();
+          break;
+        case 'shrink':
+          noScale = Math.max(0.25, noScale - 0.18);
+          btnNo.style.transform = `scale(${noScale.toFixed(2)})`;
+          const stepIdx = Math.min(shrinkLabels.length - 1, Math.floor((1 - noScale) * 5));
+          btnNo.textContent = shrinkLabels[stepIdx];
+          feedbackMsg.textContent = noScale <= 0.35 ? 'صارت قد حبة السمسم!' : 'كل ما تقربي منها بتصغر أكتر…';
+          break;
+        case 'jumpOpposite':
+          feedbackMsg.textContent = jumpLabels[noDodgeCount % jumpLabels.length];
+          noDodgeCount++;
+          jumpToOppositeSide();
+          break;
+        case 'convertToYes':
+          noConverted = true;
+          btnNo.textContent = 'خلص إي موافقة';
+          btnNo.classList.add('converted');
+          feedbackMsg.textContent = 'قلبت على إي لحالها! اكبسيها وكملي 💕';
+          break;
+        case 'hideReturn':
+          feedbackMsg.textContent = 'اختفت ثانيتين ورح ترجع بمحل تاني 👀';
+          btnNo.style.opacity = '0';
+          btnNo.style.pointerEvents = 'none';
+          clearTimeout(hideTimeout);
+          hideTimeout = setTimeout(() => {
+            moveNoRandomly();
+            btnNo.style.opacity = '1';
+            btnNo.style.pointerEvents = 'auto';
+          }, 2000);
+          break;
+        case 'noOtherOption':
+          feedbackMsg.textContent = 'مو عكيفك';
+          btnNo.textContent = 'كبسي اللي جنبي احلا مني';
+          break;
+      }
+    }
+
+    btnYes.addEventListener('click', nextStep);
+    btnNo.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') {
+        const mode = questions[currentIdx]?.mode;
+        if (mode !== 'convertToYes' || !noConverted) {
+          if (mode === 'dodge' || mode === 'rejectDodge' || mode === 'shrink' || mode === 'jumpOpposite') {
+            handleNoInteraction(e);
+          }
+        }
+      }
+    });
+    btnNo.addEventListener('click', handleNoInteraction);
+
+    /* بلالين كلمات تطير في كل الاتجاهات وتبتعد عن الصورة ثم تكمل طريقها */
+    const heartsLayer = document.getElementById('hearts-balloons-layer');
+    const photoFrame = document.getElementById('photo-frame');
+    const heartTexts = ['بحبك', 'بحبك', 'ميمي', 'مامي', 'روحي', 'قلبي', 'حبيبي', 'لازق فيك'];
+    const heartGradients = [
+      'linear-gradient(135deg, #ff2e82, #ff85b8)',
+      'linear-gradient(135deg, #ff4d94, #ffc2dc)',
+      'linear-gradient(135deg, #e61e6e, #ff70a6)',
+      'linear-gradient(135deg, #ff66a3, #ffd6e7)'
+    ];
+
+    let balloonSpawnInterval = null;
+    let balloonAnimId = null;
+    const balloons = [];
+
+    function createRoamingBalloon() {
+      const el = document.createElement('div');
+      el.className = 'heart-balloon';
+      const text = heartTexts[Math.floor(Math.random() * heartTexts.length)];
+      const grad = heartGradients[Math.floor(Math.random() * heartGradients.length)];
+      el.innerHTML = `
+        <div class="heart-shape" style="--heart-bg: ${grad};">${text}</div>
+        <div class="balloon-string"></div>
+      `;
+      heartsLayer.appendChild(el);
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const edge = Math.floor(Math.random() * 4);
+      let x = 0, y = 0, angle = 0;
+      const speed = 1.6 + Math.random() * 1.4;
+
+      if (edge === 0) { // من الأسفل
+        x = Math.random() * vw;
+        y = vh + 80;
+        angle = -Math.PI / 2 + (Math.random() * 0.9 - 0.45);
+      } else if (edge === 1) { // من الأعلى
+        x = Math.random() * vw;
+        y = -110;
+        angle = Math.PI / 2 + (Math.random() * 0.9 - 0.45);
+      } else if (edge === 2) { // من اليسار
+        x = -90;
+        y = Math.random() * vh;
+        angle = (Math.random() * 1.1 - 0.55);
+      } else { // من اليمين
+        x = vw + 90;
+        y = Math.random() * vh;
+        angle = Math.PI + (Math.random() * 1.1 - 0.55);
+      }
+
+      balloons.push({
+        el,
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        speed,
+        wobblePhase: Math.random() * Math.PI * 2,
+        life: 0,
+        maxLife: 460 + Math.random() * 220
+      });
+    }
+
+    function stepBalloons() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const photoRect = finalCard.classList.contains('show') ? photoFrame.getBoundingClientRect() : null;
+      const margin = 46;
+
+      for (let i = balloons.length - 1; i >= 0; i--) {
+        const b = balloons[i];
+        b.life++;
+        b.wobblePhase += 0.045;
+
+        // انحراف خفيف عشوائي للطيران في كل مكان
+        b.vx += Math.cos(b.wobblePhase) * 0.025;
+        b.vy += Math.sin(b.wobblePhase * 0.8) * 0.025;
+
+        // تفادي الصورة عند الاقتراب منها ثم إكمال المسار
+        if (photoRect && photoRect.width > 0) {
+          const cx = photoRect.left + photoRect.width / 2;
+          const cy = photoRect.top + photoRect.height / 2;
+          const nearLeft = photoRect.left - margin;
+          const nearRight = photoRect.right + margin;
+          const nearTop = photoRect.top - margin;
+          const nearBottom = photoRect.bottom + margin;
+
+          if (b.x > nearLeft && b.x < nearRight && b.y > nearTop && b.y < nearBottom) {
+            let dx = b.x - cx;
+            let dy = b.y - cy;
+            const dist = Math.hypot(dx, dy) || 1;
+            dx /= dist;
+            dy /= dist;
+            // دفع جانبي قوي للالتفاف حول الصورة مع الحفاظ على اتجاه للأعلى أو المسار
+            b.vx += dx * 0.55;
+            b.vy += (dy - 0.35) * 0.55;
+          }
+        }
+
+        // الحفاظ على سرعة متوازنة
+        const curSpeed = Math.hypot(b.vx, b.vy) || 1;
+        b.vx = (b.vx / curSpeed) * b.speed;
+        b.vy = (b.vy / curSpeed) * b.speed;
+
+        b.x += b.vx;
+        b.y += b.vy;
+
+        const tilt = Math.max(-18, Math.min(18, b.vx * 5.5));
+        const fadeOut = b.life > b.maxLife - 60 ? Math.max(0, (b.maxLife - b.life) / 60) : 1;
+        const fadeIn = Math.min(1, b.life / 25);
+        const opacity = Math.min(fadeIn, fadeOut);
+
+        b.el.style.opacity = opacity.toFixed(2);
+        b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+
+        const outOfBounds = b.x < -180 || b.x > vw + 180 || b.y < -220 || b.y > vh + 220;
+        if (b.life >= b.maxLife || outOfBounds) {
+          b.el.remove();
+          balloons.splice(i, 1);
+        }
+      }
+
+      if (balloons.length > 0 || balloonSpawnInterval) {
+        balloonAnimId = requestAnimationFrame(stepBalloons);
+      } else {
+        balloonAnimId = null;
+      }
+    }
+
+    function startHeartBalloonsBurst() {
+      stopHeartBalloonsBurst();
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
+          if (balloonSpawnInterval) createRoamingBalloon();
+        }, i * 110);
+      }
+      balloonSpawnInterval = setInterval(() => {
+        createRoamingBalloon();
+        if (balloons.length < 18 && Math.random() > 0.45) createRoamingBalloon();
+      }, 520);
+      balloonAnimId = requestAnimationFrame(stepBalloons);
+    }
+
+    function stopHeartBalloonsBurst() {
+      if (balloonSpawnInterval) {
+        clearInterval(balloonSpawnInterval);
+        balloonSpawnInterval = null;
+      }
+      if (balloonAnimId) {
+        cancelAnimationFrame(balloonAnimId);
+        balloonAnimId = null;
+      }
+      while (balloons.length) {
+        const b = balloons.pop();
+        b.el.remove();
+      }
+      heartsLayer.innerHTML = '';
+    }
+
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    resizeConfetti();
+    window.addEventListener('resize', resizeConfetti);
+
+    function launchConfetti() {
+      const colors = ['#ff3b8d', '#ff9ec7', '#ffd6e7', '#ffffff', '#ff70b8'];
+      confettiPieces = [];
+      for (let i = 0; i < 95; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * -confettiCanvas.height * 0.6,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2 + Math.random() * 3.2,
+          vx: Math.random() * 2 - 1,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 6
+        });
+      }
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      const tick = () => {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let active = 0;
+        confettiPieces.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vRot;
+          if (p.y < confettiCanvas.height + 20) active++;
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate((p.rot * Math.PI) / 180);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        });
+        if (active > 0) {
+          confettiAnimId = requestAnimationFrame(tick);
+        } else {
+          cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      };
+      tick();
+    }
+
+    const togetherImg = document.getElementById('together-img');
+    togetherImg.src = TOGETHER_PHOTO;
+
+    /* 3 دببة راقصة موزعة عشوائياً داخل مربع الأغنية بعيداً عن الصورة، وتهز خصرها فقط */
+    const songPlayer = document.getElementById('song-player');
+    const dancerVariants = [bearVariants[0], bearVariants[1], bearVariants[2]];
+    const dancers = dancerVariants.map((variant, idx) => {
+      const el = document.createElement('div');
+      el.className = 'dancer-bear';
+      el.innerHTML = createBearSVG(variant, 'dancer-svg');
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const rect = el.getBoundingClientRect();
+        showBearToast(rect.left, rect.top, ['يلاا 🎉', 'لازق فيك 💃', 'سنة حلوة ✨'][idx]);
+      });
+      songPlayer.appendChild(el);
+      return {
+        el,
+        armLeft: el.querySelector('.arm-left'),
+        armRight: el.querySelector('.arm-right'),
+        hips: el.querySelector('.hips-group'),
+        phase: idx * 1.35,
+        baseLeft: 12,
+        baseTop: 95
+      };
+    });
+
+    function layoutDancersInPlayer() {
+      const pw = songPlayer.clientWidth;
+      const ph = songPlayer.clientHeight;
+      const bearW = window.innerWidth <= 480 ? 62 : 72;
+      const bearH = window.innerWidth <= 480 ? 70 : 82;
+
+      // نقاط عشوائية موزعة في أسفل/أطراف مربع الأغنية بعيداً عن شريط التحكم العلوي
+      const slots = [
+        { rx: 0.05, ry: 0.56 },
+        { rx: 0.44, ry: 0.62 },
+        { rx: 0.78, ry: 0.52 }
+      ];
+
+      dancers.forEach((d, i) => {
+        const jitterX = (Math.random() * 0.08 - 0.04) * pw;
+        const jitterY = (Math.random() * 0.08 - 0.04) * ph;
+        const left = Math.max(8, Math.min(pw - bearW - 8, slots[i].rx * pw + jitterX));
+        const top = Math.max(92, Math.min(ph - bearH - 8, slots[i].ry * ph + jitterY));
+        d.baseLeft = left;
+        d.baseTop = top;
+        d.el.style.left = `${left}px`;
+        d.el.style.top = `${top}px`;
+      });
+    }
+
+    const audio = document.getElementById('song-audio');
+    audio.src = SONG_AUDIO_SRC;
+
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+    let audioGraphReady = false;
+    let danceAnimId = null;
+
+    function setupAudioAnalyser() {
+      if (audioGraphReady) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        const source = audioCtx.createMediaElementSource(audio);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        audioGraphReady = true;
+      } catch (e) {
+        audioGraphReady = false;
+      }
+    }
+
+    function stopDancingBears() {
+      if (danceAnimId) {
+        cancelAnimationFrame(danceAnimId);
+        danceAnimId = null;
+      }
+      dancers.forEach((d) => {
+        d.el.style.transform = 'translate3d(0,0,0)';
+        if (d.armLeft) d.armLeft.style.transform = 'rotate(0deg)';
+        if (d.armRight) d.armRight.style.transform = 'rotate(0deg)';
+        if (d.hips) d.hips.style.transform = 'translateX(0px) rotate(0deg) scaleX(1)';
+      });
+    }
+
+    function startDancingBears() {
+      layoutDancersInPlayer();
+      stopDancingBears();
+      const beatHz = 122 / 60;
+
+      const renderDance = (nowMs) => {
+        const isPlaying = !audio.paused && !audio.ended;
+        let energy = 0;
+
+        if (isPlaying && analyser && freqData && audioCtx && audioCtx.state === 'running') {
+          analyser.getByteFrequencyData(freqData);
+          let sum = 0;
+          const bins = Math.min(20, freqData.length);
+          for (let i = 0; i < bins; i++) sum += freqData[i];
+          energy = sum / (bins * 255);
+        }
+
+        const t = nowMs / 1000;
+
+        dancers.forEach((d, idx) => {
+          if (!isPlaying) {
+            const idleHip = Math.sin(t * 2.0 + d.phase) * 3;
+            d.el.style.transform = 'translate3d(0,0,0)';
+            if (d.hips) d.hips.style.transform = `translateX(${idleHip.toFixed(1)}px) rotate(${(idleHip * 0.8).toFixed(1)}deg)`;
+            if (d.armLeft) d.armLeft.style.transform = `rotate(${(idleHip * 1.5).toFixed(1)}deg)`;
+            if (d.armRight) d.armRight.style.transform = `rotate(${(-idleHip * 1.5).toFixed(1)}deg)`;
+            return;
+          }
+
+          const beatPhase = t * Math.PI * 2 * beatHz + d.phase;
+          const pulse = energy > 0.04 ? (0.55 + energy * 1.35) : 0.8;
+          const hipSwingX = Math.sin(beatPhase * 2) * (9 * pulse);
+          const hipTilt = Math.sin(beatPhase * 2) * (12 * pulse);
+          const hipScaleX = 1 + Math.cos(beatPhase * 2) * 0.08 * pulse;
+
+          // الرأس ثابت تقريباً؛ الهزّ يتركز على الخصر والورك والذراعين
+          d.el.style.transform = 'translate3d(0,0,0)';
+          if (d.hips) {
+            d.hips.style.transform = `translateX(${hipSwingX.toFixed(1)}px) rotate(${hipTilt.toFixed(1)}deg) scaleX(${hipScaleX.toFixed(3)})`;
+          }
+          const armAngle = (22 + Math.sin(beatPhase * 2 + idx) * 20) * pulse;
+          if (d.armLeft) d.armLeft.style.transform = `rotate(${armAngle.toFixed(1)}deg)`;
+          if (d.armRight) d.armRight.style.transform = `rotate(${(-armAngle).toFixed(1)}deg)`;
+        });
+
+        danceAnimId = requestAnimationFrame(renderDance);
+      };
+
+      danceAnimId = requestAnimationFrame(renderDance);
+    }
+
+    const replayStartBtn = document.getElementById('replay-start-btn');
+    const seekBar = document.getElementById('seek-bar');
+    const currentTimeEl = document.getElementById('current-time');
+    const durationTimeEl = document.getElementById('duration-time');
+    const trackStartLabel = document.getElementById('track-start-label');
+    const autoplayHint = document.getElementById('autoplay-hint');
+
+    let pendingStartFromSection = false;
+    let shouldAutoplayOnFinal = false;
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function getSafeStartTime() {
+      if (!isFinite(audio.duration) || audio.duration <= 0) return START_TIME_SEC;
+      return Math.min(START_TIME_SEC, Math.max(0, audio.duration - 0.5));
+    }
+
+    trackStartLabel.textContent = `كل سنة وأنا لازق فيك • ${formatTime(START_TIME_SEC)}`;
+
+    function seekToSectionAndPlay() {
+      if (!shouldAutoplayOnFinal) return;
+      autoplayHint.textContent = '';
+      setupAudioAnalyser();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+
+      const targetTime = getSafeStartTime();
+      const playNow = () => {
+        const p = audio.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            autoplayHint.textContent = 'المتصفح منع التشغيل التلقائي — اكبسي بأي مكان بالبطاقة لبدء المقطع من 0:34';
+          });
+        }
+      };
+
+      if (audio.readyState >= 1) {
+        pendingStartFromSection = false;
+        try {
+          audio.currentTime = targetTime;
+        } catch (e) {}
+        currentTimeEl.textContent = formatTime(targetTime);
+        seekBar.value = targetTime;
+        playNow();
+      } else {
+        pendingStartFromSection = true;
+        audio.load();
+      }
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      seekBar.max = audio.duration || 240;
+      durationTimeEl.textContent = formatTime(audio.duration);
+      if (pendingStartFromSection && shouldAutoplayOnFinal) {
+        pendingStartFromSection = false;
+        const targetTime = getSafeStartTime();
+        try {
+          audio.currentTime = targetTime;
+        } catch (e) {}
+        currentTimeEl.textContent = formatTime(targetTime);
+        seekBar.value = targetTime;
+        audio.play().catch(() => {
+          autoplayHint.textContent = 'اكبسي بأي مكان بالبطاقة لبدء المقطع من 0:34';
+        });
+      }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (!shouldAutoplayOnFinal) return;
+      seekBar.value = audio.currentTime;
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('error', () => {
+      autoplayHint.textContent = 'تأكدي من وجود ملف الأغنية بنفس الفولدر مع ملف الـ HTML';
+    });
+
+    seekBar.addEventListener('input', () => {
+      const val = parseFloat(seekBar.value);
+      audio.currentTime = val;
+      currentTimeEl.textContent = formatTime(val);
+    });
+
+    replayStartBtn.addEventListener('click', () => {
+      shouldAutoplayOnFinal = true;
+      seekToSectionAndPlay();
+    });
+
+    finalCard.addEventListener('pointerdown', () => {
+      if (finalCard.classList.contains('show') && audio.paused) {
+        shouldAutoplayOnFinal = true;
+        seekToSectionAndPlay();
+      }
+    });
+
+    function showFinalSurprise() {
+      resetNoButton();
+      quizCard.classList.add('hidden');
+      finalCard.classList.add('show');
+      shouldAutoplayOnFinal = true;
+      launchConfetti();
+      startHeartBalloonsBurst();
+      startDancingBears();
+      seekToSectionAndPlay();
+    }
+
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      shouldAutoplayOnFinal = false;
+      pendingStartFromSection = false;
+      audio.pause();
+      audio.currentTime = 0;
+      stopDancingBears();
+      stopHeartBalloonsBurst();
+      finalCard.classList.remove('show');
+      quizCard.classList.remove('hidden');
+      loadQuestion(0);
+    });
+
+    loadQuestion(0);
+  </script>
+</body>
+</html>
